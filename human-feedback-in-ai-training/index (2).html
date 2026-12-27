@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Human Side of AI Training: How People Teach Models to Be Useful | Mayan Sabry</title>
+<meta name="description" content="What human feedback in AI training really involves: preference ranking, annotation, and model evaluation, and why people still decide what ships.">
+<link rel="canonical" href="/human-feedback-in-ai-training/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Human Side of AI Training: How People Teach Models to Be Useful | Mayan Sabry">
+<meta property="og:description" content="What human feedback in AI training really involves: preference ranking, annotation, and model evaluation, and why people still decide what ships.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="../assets/human-feedback-ai-training.jpg">
+<style>
+:root{--ink:#16181d;--muted:#5f6672;--rule:#e4e6ea;--bg:#ffffff;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.72;}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px 96px;}
+header.site{padding:34px 0 0;}
+header.site a.brand{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;font-weight:600;}
+nav.site{margin-top:14px;border-bottom:1px solid var(--rule);padding-bottom:22px;}
+h1{font-size:2.05rem;line-height:1.22;letter-spacing:-.01em;margin:44px 0 26px;font-weight:700;}
+h2{font-size:1.42rem;line-height:1.3;margin:52px 0 16px;font-weight:700;}
+h3{font-size:1.1rem;line-height:1.35;margin:34px 0 12px;font-weight:700;}
+p{margin:0 0 20px;}
+ul{margin:0 0 22px;padding-left:22px;}
+li{margin:0 0 10px;}
+figure{margin:30px 0 34px;}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);}
+.lede{color:var(--muted);font-size:1.06rem;}
+hr{border:0;border-top:1px solid var(--rule);margin:44px 0;}
+footer.site{border-top:1px solid var(--rule);margin-top:64px;padding-top:22px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  font-size:14px;color:var(--muted);}
+a{color:inherit}
+a:hover{opacity:.7}
+.home h1{font-size:2.3rem;margin:56px 0 10px;}
+.home .tag{color:var(--muted);font-size:1.05rem;margin:0 0 44px;}
+.card{border-top:1px solid var(--rule);padding:26px 0 4px;}
+.card .kicker{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;}
+.card h2{margin:0 0 10px;font-size:1.5rem;}
+.card h2 a{text-decoration:none;}
+.card p{margin:0 0 12px;color:var(--muted);font-size:1rem;}
+.card a.more{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="../index.html">Mayan Sabry</a>
+</header>
+<nav class="site"></nav>
+<h1>The Human Side of AI Training: How People Teach Models to Be Useful</h1>
+<figure><img src="../assets/human-feedback-ai-training.jpg" alt="Two hands sorting printed cards into two columns, illustrating human review of AI training data" loading="lazy" width="1200" height="800"></figure>
+<p>Ask most people what training an AI model looks like and they picture a server room. The reality is closer to a room of freelancers reading the same paragraph for the ninth time, arguing with themselves about whether answer B is better than answer C.</p>
+<p>That argument, repeated across millions of examples, is a large part of how modern AI systems learn to be useful. The models get the credit. The judgment comes from people.</p>
+<h2>What people actually do inside AI training</h2>
+<p>The phrase AI training data gets treated as one substance, like flour. It is not. Under that label sit several different jobs, each with its own rules and its own way of going wrong.</p>
+<figure><img src="../assets/ai-training-data-annotation-review.jpg" alt="Two rows of cards compared side by side, showing how reviewers judge two AI outputs for the same prompt" loading="lazy" width="1200" height="800"></figure>
+<p>Data annotation is the broadest of these jobs. It covers drawing boxes around objects in an image, marking names and dates in a sentence, tagging a support ticket by intent, or flagging a recording as unusable. Each of those tasks looks mechanical until the first ambiguous case, and the ambiguous cases are the ones that decide whether a dataset teaches a model anything useful.</p>
+<h3>Writing and collecting training data</h3>
+<p>Someone has to produce examples of the behavior the model should imitate. A clean summary of a dense report. A direct answer to a customer question. A polite refusal of an unreasonable request. In the InstructGPT work OpenAI published in 2022, the team hired 40 contractors to label data and picked them through a screening test. That detail matters more than it looks. The work began with people and with a test of whether they could follow a written standard.</p>
+<h3>Ranking outputs instead of writing them</h3>
+<p>Most human feedback is comparison, not authorship. A person reads two or four responses to the same prompt and orders them. Which one is more accurate. Which one actually answers the question. Which one is complete without being padded. Those rankings become a preference dataset, and the model learns the pattern inside them.</p>
+<p>Ranking sounds easy. Doing it consistently, against a rubric someone else wrote, for six hours, is a skill. It is closer to copy editing than to writing: you hold a standard in your head and apply it without drifting.</p>
+<h3>Transcription, translation, and the layer nobody photographs</h3>
+<p>Away from the headline work sits the unglamorous layer that builds speech, vision and multilingual datasets. Audio gets transcribed. Product pages get translated and then checked against the source. Images get labeled, described, or rejected for quality. None of it is exciting, and all of it is high consequence. A misheard number or a mislabeled image teaches the model something false, and the error stays invisible until a user finds it months later.</p>
+<h2>Why human feedback changes what a model does</h2>
+<h3>The gap between bigger and better</h3>
+<p>Making a language model larger does not automatically make it follow instructions. The InstructGPT authors put that in their first sentence. Their result is the one to remember: outputs from their 1.3B parameter model were preferred by human raters over outputs from the 175B GPT-3, despite having roughly a hundred times fewer parameters. Same architecture. The difference was the human data.</p>
+<p>That finding is the argument for this entire industry. Scale buys capability. Feedback shapes behavior.</p>
+<h3>What preference data is used for</h3>
+<p>The standard pipeline has three steps. People write demonstrations, and the model is fine-tuned on them. People compare outputs, and those comparisons train a reward model that predicts which response a person would prefer. The model is then optimized against that reward model, which nudges its behavior toward the responses raters ranked higher.</p>
+<p>The InstructGPT paper is candid about a limit that most summaries skip. The method aligns the model to the stated preferences of a specific group of people, mostly its labelers and researchers, rather than to some broader notion of human values. Anyone who writes about this field should keep that sentence in view. Human feedback is not a moral oracle. It is a measurement, and it measures the people who supplied it.</p>
+<p>Newer work tries to shift part of that load. Anthropic's Constitutional AI trains a model using a written list of principles, with the AI itself generating some of the feedback used in training, and human oversight concentrated in writing the principles. It is a different balance of human and machine judgment, not the removal of people from the loop.</p>
+<h2>Model evaluation: the part that decides what ships</h2>
+<p>Evaluation is a separate job from training, and it is where human judgment appears last. Teams build test sets, write grading rubrics, and have people score outputs on accuracy, helpfulness, safety and tone. A model that ranks well in a preference test can still fail here, because a preference test asks what reads better and an evaluation asks what is true.</p>
+<figure><img src="../assets/model-evaluation-human-review.jpg" alt="A magnifying glass over one highlighted tile in a row, illustrating human evaluation of AI model output" loading="lazy" width="1200" height="800"></figure>
+<p>Good evaluation also depends on test sets the model has never seen. A benchmark that leaked into training data measures memory rather than capability, and the people who build clean held-out sets are doing quiet work that decides whether a launch number means anything.</p>
+<h3>Rubrics and the problem of taste</h3>
+<p>A good rubric is boring and specific. It says what counts as a complete answer, what counts as a safety failure, and what to do when a request is ambiguous. A bad rubric says be helpful and leaves the hard calls to whoever happens to be grading that afternoon.</p>
+<h3>Where evaluators disagree</h3>
+<p>Two trained people will disagree on some items. That is useful information, not noise to be averaged away. Disagreement usually marks a real ambiguity in the task, the policy, or the prompt. Mature programs log those cases, look at them together, and fix the guideline. Programs that only count finished rows push raters toward quiet guessing, which hides the ambiguity and bakes it into the next dataset.</p>
+<h2>What separates good data work from fast data work</h2>
+<p>Speed is easy to measure, which is why it gets measured. Quality shows up later, in behavior nobody can trace back to a single label. The difference between the two comes down to a few habits.</p>
+<figure><img src="../assets/ai-training-data-quality-outliers.jpg" alt="A grid of identical tiles with one rotated tile and a few empty slots, illustrating inconsistent labels in a dataset" loading="lazy" width="1200" height="800"></figure>
+<ul><li>Read the guideline before starting, not after being corrected.</li><li>Calibrate on a shared set of examples and recheck agreement as the batch goes on.</li><li>Flag ambiguity or say I do not know. A guessed label is worse than a missing one, because it looks like data.</li><li>Check claims against the source instead of matching the shape of a correct-sounding answer.</li><li>Bring domain knowledge where the task needs it, whether that is code, medicine, law or a second language.</li></ul>
+<p>None of this requires a research degree. It requires reading closely, holding a standard steady, and being honest when a case does not fit the rule.</p>
+<h2>The limits worth saying out loud</h2>
+<h3>Labels carry the labelers</h3>
+<p>If the people supplying feedback come from a narrow slice of the world, the model learns that slice's preferences and calls them universal. The InstructGPT authors name this directly. It is not a flaw you fix once with a diverse hiring round. It is a property of the method that has to be managed continuously.</p>
+<h3>Fatigue is a data quality problem</h3>
+<p>Judgment degrades over long shifts of repetitive comparison. Agreement checks catch the drift while it is happening. Row counts do not. Teams that treat throughput as the only metric learn about quality problems from users instead of from their own dashboards.</p>
+<h3>Feedback is a signal, not the truth</h3>
+<p>Preference data records what people chose. It does not record what is correct. A confident, fluent, wrong answer can win a comparison against a hesitant correct one, which is precisely why evaluation against ground truth and expert review has to run alongside preference ranking. Feedback shapes behavior. It does not certify facts.</p>
+<h2>Why this matters if you write about AI</h2>
+<p>Technical content about AI is usually written from the outside, describing what a model can do. The work inside the pipeline is more interesting and less covered: the guidelines, the calibration calls, the arguments about a single label, the rater who flags a prompt as unanswerable instead of inventing an answer.</p>
+<p>The skills involved are unglamorous and transferable. Reading a brief closely. Applying a rubric without drifting. Checking a claim before repeating it. Keeping a consistent voice across thousands of items. Those are editorial skills as much as technical ones, and they are the reason the human side of AI training is not a temporary stage on the way to full automation.</p>
+<p>The models get the credit. The judgment comes from people who were willing to read the same paragraph a ninth time and get it right.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is human feedback in AI training?</h3>
+<p>It is information people supply to shape how a model behaves: written demonstrations of good answers, rankings that say which of two responses is better, corrections, and quality ratings. That feedback is used to fine-tune the model or to train a reward model it is later optimized against.</p>
+<h3>Do AI models still need people, or can they train themselves?</h3>
+<p>They still need people, though the balance is shifting. Some training signal can now be generated by a model against written principles, as in Constitutional AI, but the principles, the evaluation criteria and the judgment about what counts as good output are still written and audited by humans.</p>
+<h3>What skills does AI training and evaluation work actually require?</h3>
+<p>Close reading, consistent application of a written rubric, research and source checking, and enough domain knowledge to notice when an answer is subtly wrong. Multilingual and audio work add transcription and translation accuracy. Writing ability helps more than people expect, because the clearest labels and the clearest guidelines are written by people who can express a rule precisely.</p>
+<footer class="site">&copy; Mayan Sabry</footer>
+</div>
+</body>
+</html>
